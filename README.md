@@ -68,7 +68,7 @@ L'ombre, l'eau et la profondeur rafraîchissent. Un feu ou un four allumé réch
 | `/desert statut`, `/desert jour <n>` | admin | État de l'aventure, régler le jour |
 | `/desert tp <lieu>` | admin | Va à un lieu (complétion avec Tab) |
 | `/desert tempete [secondes]`, `/desert calme` | admin | Déclenche ou arrête une tempête |
-| `/desert eau <joueur> <0-100>`, `cle <1-4>`, `gourde` | admin | Dépannage |
+| `/desert eau <joueur> [0-100]`, `cle <1-4>`, `gourde` | admin | Dépannage |
 | `/desert mer confirmer` | admin | Fin de l'aventure. Irréversible : `backup` avant |
 | `/desert pregenerer [stop]` | admin | Génère la carte à l'avance |
 | `/desert recharger` | admin | Relit `histoire.yml` |

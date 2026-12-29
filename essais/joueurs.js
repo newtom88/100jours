@@ -31,7 +31,8 @@ async function join (name) {
   await sleep(4000)
   return bot
 }
-const eau = bot => (bot.bar.match(/\|/g) || []).length
+/** Eau réelle du joueur, de 0 à 100. */
+async function eau (bot) { const m = (await cmd('desert eau ' + bot.username, 700)).match(/: (\d+)\s*$/m); return m ? +m[1] : -1 }
 async function niveau (nom, n) { await cmd(`desert eau ${nom} ${n}`, 1500) }
 /** Nombre de gorgées lu dans les données de l'objet en main. */
 async function gorgees (nom) { const m = (await cmd(`data get entity ${nom} SelectedItem`)).match(/Gourde \((\d)\/6\)/); return m ? +m[1] : -1 }
@@ -62,15 +63,15 @@ async function main () {
 
   // ── Boire
   await cmd('clear @a'); await niveau('Essai_Un', 30)
-  check('la jauge baisse', eau(a) <= 6 && eau(a) >= 5, a.bar)
+  let n = await eau(a); check('régler la jauge', n >= 28 && n <= 30, n)
   await cmd('give Essai_Un potion[potion_contents={potion:"minecraft:water"}]')
   await a.equip(a.inventory.items()[0], 'hand'); await a.consume().catch(() => {}); await sleep(2500)
-  check('boire une bouteille', eau(a) >= 10, a.bar)
+  n = await eau(a); check('boire une bouteille (+28)', n >= 54 && n <= 58, n)
 
   await cmd('clear @a'); a.chat('/desert gourde'); await sleep(1500); await niveau('Essai_Un', 30)
   await a.equip(a.inventory.items()[0], 'hand'); await sleep(500)
   await a.look(0, 0.9, true); a.activateItem(); await sleep(2500)
-  check('boire à la gourde', eau(a) >= 13 && await gorgees('Essai_Un') === 5, a.bar)
+  check('boire à la gourde', (n = await eau(a)) >= 71 && n <= 75 && await gorgees('Essai_Un') === 5, n)
   // La première source, à côté du départ
   a.chat('/desert tp source_1'); await sleep(5000)
   await cmd('execute as Essai_Un in minecraft:overworld run tp Essai_Un -2213.5 86.2 2248.5'); await sleep(3000)
@@ -125,6 +126,12 @@ async function main () {
   // Un endroit jamais visité : il doit se remplir en se chargeant
   await cmd('forceload add 1400 -900', 9000)
   check('les nouveaux chunks se remplissent', await bloc(1400, 95, -900, 'water'))
+  // Vitesse de la prégénération
+  await cmd('desert pregenerer', 60000); await cmd('desert pregenerer stop', 3000)
+  const fait = +(fs.readFileSync('server/plugins/Desert/partie.yml', 'utf8').match(/suivant: (\d+)/) || [0, 0])[1]
+  check('prégénération', fait > 500, fait)
+  console.log(`Prégénération : ${fait} chunks sur 391876 en 60 s, soit ${(391876 / fait / 60).toFixed(1)} h pour toute la carte`)
+  console.log(execFileSync('du', ['-sh', 'server/world']).toString())
   a.quit(); b.quit()
 }
 main().catch(e => check('déroulement', false, e.stack)).finally(() => {

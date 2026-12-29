@@ -75,9 +75,10 @@ final class Commandes implements TabExecutor {
             case "eau" -> {
                 Player p = a.length > 1 ? Bukkit.getPlayerExact(a[1]) : null;
                 Integer n = nombre(a, 2);
-                if (p == null || n == null) { dire(s, "/desert eau <joueur> <0 à 100>"); return true; }
-                plugin.survie().etat(p).eau = Math.max(0, Math.min(100, n));
-                dire(s, "Eau de " + p.getName() + " : " + n);
+                if (p == null) { dire(s, "/desert eau <joueur> [0 à 100]"); return true; }
+                var etat = plugin.survie().etat(p);
+                if (n != null) etat.eau = Math.max(0, Math.min(100, n));
+                dire(s, "Eau de " + p.getName() + " : " + Math.round(etat.eau));
             }
             case "tempete" -> { plugin.tempetes().lancer(nombre(a, 1) == null ? 10 : nombre(a, 1)); dire(s, "Tempête en approche."); }
             case "calme" -> { plugin.tempetes().arreter(); dire(s, "La tempête s'arrête."); }
