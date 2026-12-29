@@ -1,0 +1,4 @@
+# Accroche la carte du desert au monde principal. Sans ces lignes, le monde serait normal.
+worlds:
+  world:
+    generator: Desert

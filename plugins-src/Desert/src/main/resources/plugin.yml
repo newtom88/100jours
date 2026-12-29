@@ -1,0 +1,17 @@
+name: Desert
+version: '1.1.0'
+main: fr.runehollow.desert.DesertPlugin
+api-version: '26.3'
+load: STARTUP
+author: Runehollow
+description: 100 jours dans le désert - carte, soif, chaleur et histoire
+commands:
+  desert:
+    description: Organisation de l'aventure
+    permission: desert.admin
+    usage: /desert
+  carnet:
+    description: Ouvre le carnet de bord
+permissions:
+  desert.admin:
+    default: op

@@ -1,0 +1,194 @@
+# Tous les textes de l'aventure. Modifie-les librement, puis /desert recharger.
+# Les livres déjà générés dans les coffres gardent leur ancien texte.
+
+jours:
+  '1': "Ici, il y avait la mer."
+  '2': "Trouver de l'eau."
+  '10': "Dix jours. Personne n'est venu."
+  '25': "Quatre ports. Quatre lumières éteintes."
+  '50': "La moitié."
+  '75': "Le vent vient toujours du centre."
+  '90': "Il faudra choisir."
+  '95': "Le métal a refroidi."
+  '99': "Demain."
+  '100': "Garder le désert, ou rendre la mer."
+
+lieux:
+  depart:
+    nom: "L'Aube"
+    phrase: "Un bateau, au milieu du sable."
+    carnet: "Notre épave. Les soutes sont sèches depuis longtemps."
+    livre:
+      titre: "Journal de L'Aube"
+      auteur: "La capitaine"
+      pages:
+        - "Jour 1\n\nLa mer a baissé pendant la nuit. Deux mètres. Les anciens disent que ça arrive."
+        - "Jour 3\n\nOn ne flotte plus. L'eau descend vers le centre, tout doucement, comme dans un évier."
+        - "Jour 4\n\nIl y a un point d'eau au nord-est, à moins de deux cents pas. Le reste de l'équipage part vers un port. Moi, j'attends que ça remonte."
+        - "Jour 31\n\nÇa ne remonte pas."
+
+  source_1:
+    nom: "Le premier point d'eau"
+    phrase: "Ce qui reste d'un océan."
+    carnet: "Eau trouble. Mieux vaut la passer au four avant de la boire."
+
+  port_nord:
+    nom: "Port-Blanc"
+    phrase: "Ici est née l'idée."
+    carnet: "Aldric, gardien de Port-Blanc, voulait mettre la mer à l'abri."
+    livre:
+      titre: "La proposition"
+      auteur: "Aldric, gardien de Port-Blanc"
+      pages:
+        - "Neuf ans sans pluie. Le soleil boit la mer plus vite que nous.\n\nSi on ne fait rien, nos enfants ne la verront pas."
+        - "J'ai proposé ceci aux trois autres ports : sous la Fosse, il y a des grottes creusées par ceux d'Atlantide, assez grandes pour tout contenir. Ouvrons le fond. Mettons la mer à l'ombre."
+        - "On la rendra à la première pluie.\n\nQuatre serrures, quatre clés, une par port. Comme ça, personne ne pourra la garder pour lui."
+
+  port_est:
+    nom: "Port-Brique"
+    phrase: "On y comptait chaque seau."
+    carnet: "Mora, gardienne de Port-Brique, ne faisait confiance à personne."
+    livre:
+      titre: "Registre des seaux"
+      auteur: "Mora, gardienne de Port-Brique"
+      pages:
+        - "Port-Cuivre dit avoir pris 400 seaux. J'en ai compté 460.\n\nPort-Verre ne répond plus à mes lettres."
+        - "J'ai signé pour la Bonde. Pas parce que j'y crois. Parce que si je refuse, ils le feront sans moi."
+        - "Je garde la clé de Port-Brique sur moi, même la nuit. Je ne la sortirai pas la première."
+
+  port_sud:
+    nom: "Port-Cuivre"
+    phrase: "Ils ont construit la serrure."
+    carnet: "Téo, gardien de Port-Cuivre, a fondu la Bonde au fond de la Fosse."
+    livre:
+      titre: "Carnet de fonte"
+      auteur: "Téo, gardien de Port-Cuivre"
+      pages:
+        - "La Bonde est posée au fond de la Fosse, là où la carte fait un trou noir, au centre de tout.\n\nCuivre, ardoise, et une cloche pour prévenir."
+        - "On a ouvert un matin. Ça a fait un bruit que je n'oublierai pas. Au bout de six jours, on pouvait marcher jusqu'à l'horizon."
+        - "Pour la rendre, c'est simple : les quatre clés, puis la cloche. Elle remontera par où elle est partie.\n\nIl suffit qu'on vienne tous les quatre."
+
+  port_ouest:
+    nom: "Port-Verre"
+    phrase: "Il a plu, ici."
+    carnet: "Inès, gardienne de Port-Verre, a vu la pluie revenir."
+    livre:
+      titre: "La pluie"
+      auteur: "Inès, gardienne de Port-Verre"
+      pages:
+        - "Il a plu.\n\nTrois ans après la Bonde, il a plu trois jours entiers. Les gens dansaient sur les toits."
+        - "J'ai écrit aux trois autres : c'est le moment, venez avec vos clés.\n\nAldric veut que Mora parte d'abord. Mora veut voir la clé de Téo. Téo attend Aldric."
+        - "Je pars quand même. S'ils me voient descendre, ils viendront."
+
+  bonde:
+    nom: "La Bonde"
+    phrase: "La mer est juste en dessous."
+    carnet: "Quatre serrures, une cloche. Sonner recouvrira tout ce qui se trouve sous l'ancien niveau de la mer."
+    livre:
+      titre: "Dernière page"
+      auteur: "Inès"
+      pages:
+        - "Jour 1\n\nJ'ai posé ma clé dans la serrure. Elle tourne. Je les attends."
+        - "Jour 12\n\nOn entend la mer sous le métal. Elle n'est pas en colère. Elle attend aussi."
+        - "Jour 40\n\nJ'ai repris ma clé et je rentre.\n\nPersonne n'a volé la mer. On était quatre à pouvoir la rendre, et chacun attendait les trois autres."
+        - "Si vous lisez ça, comptez-vous.\n\nVous êtes combien ?"
+
+  atlantide:
+    nom: "Atlantide"
+    phrase: "Elle était là, sous nos bateaux."
+    carnet: "Une cité bâtie sous le niveau de la mer, derrière des murs. Le bassin du temple n'a jamais séché."
+    livre:
+      titre: "Les murs"
+      auteur: "Les gens d'Atlantide"
+      pages:
+        - "La mer s'était retirée. On a bâti sur le fond, parce que la terre y était bonne. On a creusé des canaux, élevé des murs, et on a dit : maintenant, c'est chez nous."
+        - "Nos enfants ont demandé à quoi servaient les murs. On a répondu : à rien, c'est une vieille habitude."
+        - "Un matin, elle est revenue.\n\nElle n'était pas en colère. Elle rentrait chez elle."
+        - "À ceux qui trouveront ces ruines au sec : regardez où vous avez posé votre maison."
+
+  atlantide_ouest:
+    nom: "Les ruines de l'Ouest"
+    phrase: "Un aqueduc, au fond de la mer."
+    carnet: "L'aqueduc amenait de l'eau douce à la cité. Quand il s'est tu, les gens de l'Ouest sont partis à temps."
+    livre:
+      titre: "Le gardien de l'aqueduc"
+      auteur: "Quartier de l'Ouest"
+      pages:
+        - "L'eau a changé de goût cette nuit. Elle est salée.\n\nJe l'ai dit au temple. On m'a répondu que l'aqueduc était solide."
+        - "Je n'ai pas dit qu'il était fragile. J'ai dit qu'elle était salée.\n\nOn part ce soir. Tout le quartier."
+
+  atlantide_est:
+    nom: "Les ruines de l'Est"
+    phrase: "Le théâtre est encore tourné vers la scène."
+    carnet: "On y jouait une comédie sur le retour de la mer."
+    livre:
+      titre: "La mer revient, comédie"
+      auteur: "Théâtre de l'Est"
+      pages:
+        - "LE FOU : La mer revient !\n\nLE ROI : Fais-la patienter, je n'ai pas fini de manger.\n\n(Le public rit.)"
+        - "Note du souffleur : ce soir, ils ont ri avant la réplique. Il y avait déjà de l'eau sur la scène. Ils ont cru que c'était le décor."
+
+  epave_1:
+    nom: "La Mouette"
+    phrase: "Couchée sur le flanc."
+    carnet: "Un pêcheur y notait le niveau de l'eau."
+    livre:
+      titre: "Niveau de l'eau"
+      auteur: "Un pêcheur"
+      pages:
+        - "Lundi : moins un mètre.\nMardi : moins trois.\nMercredi : j'ai arrêté de mesurer, je marche."
+        - "Les poissons sont tous partis vers le milieu. Comme s'ils suivaient quelqu'un."
+  epave_2:
+    nom: "Le Patient"
+    phrase: "L'ancre est encore jetée."
+    carnet: "Son équipage a suivi l'eau vers la Fosse."
+    livre:
+      titre: "Ordre de route"
+      auteur: "Le second"
+      pages:
+        - "On suit l'eau vers le centre. Il paraît que la Fosse en garde encore. Il y fait moins chaud, c'est déjà ça."
+  epave_3:
+    nom: "La Rieuse"
+    phrase: "Quelqu'un a vécu ici."
+    carnet: "Une enfant y a grandi sans jamais voir la mer."
+    livre:
+      titre: "Mon cahier"
+      auteur: "Lise"
+      pages:
+        - "Maman dit que notre maison savait flotter.\n\nJe crois qu'elle invente."
+        - "J'ai trouvé un coquillage. J'ai mis mon oreille dessus. Il n'y a pas de bruit dans le mien."
+  epave_4:
+    nom: "Le Quatre-Vents"
+    phrase: "Un bateau de messager."
+    carnet: "Les lettres entre les ports n'ont jamais été livrées."
+    livre:
+      titre: "Lettres non remises"
+      auteur: "Le messager"
+      pages:
+        - "À Mora, de la part de Téo :\n\n« Je viendrai si tu viens. »"
+        - "À Téo, de la part de Mora :\n\n« Je viendrai si tu viens. »"
+        - "J'avais les deux dans mon sac. Le sable m'a arrêté à mi-chemin."
+  epave_5:
+    nom: "La Patience"
+    phrase: "La coque est pleine de sable."
+    carnet: "On y parle du désert comme d'un pays."
+    livre:
+      titre: "Un pays"
+      auteur: "Anonyme"
+      pages:
+        - "On a planté des pommes de terre dans la vase, elles prennent. On a creusé des caves. Il y a des naissances."
+        - "Si la mer revient, elle nous prend tout ça.\n\nJe ne sais plus si je veux qu'elle revienne."
+  epave_6:
+    nom: "Le Dernier Tour"
+    phrase: "La cloche de bord manque."
+    carnet: "Sa cloche a été emportée pour la Bonde."
+    livre:
+      titre: "Reçu"
+      auteur: "Fonderie de Port-Cuivre"
+      pages:
+        - "Reçu une cloche de bord, bronze, en bon état.\n\nUsage : la Bonde. À faire sonner avant d'ouvrir, pour laisser aux gens le temps de remonter."
+
+  squelette_1:
+    nom: "Le géant"
+    phrase: "Il nageait au-dessus de nos têtes."
+    carnet: "Un squelette plus long qu'un bateau."

@@ -1,0 +1,7 @@
+# Tout ce que le serveur génère (monde, jars, logs) reste sur le VPS
+server/
+backups/
+*.log
+*.tmp
+plugins-src/*/target/
+node_modules/

@@ -1,0 +1,60 @@
+name: Essai du serveur
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  # Vrai démarrage : Paper, Geyser, Floodgate, ViaVersion et Desert, avec deux faux joueurs.
+  # ViaBackwards et le mode hors ligne ne servent qu'ici.
+  serveur:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: "25", cache: maven }
+      - uses: actions/setup-node@v5
+        with: { node-version: "22" }
+      - name: Installer
+        run: |
+          command -v tmux jq mvn || sudo apt-get install -y -qq tmux jq maven >/dev/null
+          mkdir -p server && echo "eula=true" > server/eula.txt
+          sed -i 's/^MEMORY=.*/MEMORY="4G"/' versions.env
+          sed -i 's/^online-mode=.*/online-mode=false/' config/server.properties
+          echo 'modrinth|viabackwards|ViaBackwards.jar|' >> plugins.conf
+          ./100jours.sh update
+          test -f server/plugins/Desert.jar
+          npm install --no-save --no-audit --no-fund mineflayer@4.39.1
+      - name: Premier démarrage
+        run: |
+          ./100jours.sh start
+          timeout 240 bash -c 'until grep -qs "Done (" server/logs/latest.log; do sleep 2; done'; sleep 10
+          ./100jours.sh status
+          ./100jours.sh stop
+          cp server/logs/latest.log premier.log
+          # Montée de la mer accélérée, pour l'essai seulement
+          sed -i 's/secondes-par-couche: .*/secondes-par-couche: 1/' server/plugins/Desert/config.yml
+          rm -f server/logs/latest.log
+      - name: Jouer
+        run: |
+          ./100jours.sh start
+          timeout 240 bash -c 'until grep -qs "Done (" server/logs/latest.log; do sleep 2; done'; sleep 10
+          node essais/joueurs.js
+      - name: Journal
+        if: always()
+        run: tail -n 300 server/logs/latest.log
+      - name: Aucune erreur
+        run: |
+          ! grep -E "Exception|Could not pass event|Could not load|n'utilise pas la carte|Can't keep up" premier.log server/logs/latest.log
+      - name: Remise à zéro
+        run: |
+          ! echo non | ./100jours.sh reset
+          test -f server/world/level.dat
+          rm -f server/logs/latest.log
+          printf 'RESET\n' | ./100jours.sh reset 42
+          timeout 240 bash -c 'until grep -qs "Done (" server/logs/latest.log; do sleep 2; done'; sleep 5
+          grep -q "graine: 42" server/plugins/Desert/config.yml
+          ls backups/avant-reset-*.tar.gz
+          ! grep -E "Exception|n'utilise pas la carte" server/logs/latest.log
+          ./100jours.sh stop
+      - uses: actions/upload-artifact@v5
+        with: { name: Desert, path: server/plugins/Desert.jar }

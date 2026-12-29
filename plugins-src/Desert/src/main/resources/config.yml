@@ -1,0 +1,32 @@
+carte:
+  # Changer la graine change toute la carte. À régler AVANT de créer le monde.
+  graine: 1789
+  # Vide = monde principal du serveur.
+  monde: ''
+
+soif:
+  # Sur une jauge de 100. À 3, une journée complète dehors en coûte environ 85.
+  perte-par-minute: 3.0
+  # Chance d'être malade en buvant de l'eau non purifiée.
+  risque-eau-brute: 0.25
+
+chaleur:
+  # Températures de l'air en plein désert.
+  nuit: 4
+  midi: 42
+  # Degrés ajoutés pendant une tempête.
+  tempete: 5
+
+tempetes:
+  actives: true
+  minutes-entre-min: 35
+  minutes-entre-max: 70
+  duree-minutes-min: 3
+  duree-minutes-max: 6
+
+mer:
+  # Avant ce jour, la cloche de la Bonde ne sonne pas.
+  jour-minimum: 95
+  secondes-par-couche: 3
+  # Temps de calcul maximal par tick pendant la montée des eaux (un tick = 50 ms).
+  millisecondes-par-tick: 12

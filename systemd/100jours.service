@@ -1,0 +1,16 @@
+[Unit]
+Description=100 jours dans le désert - serveur Minecraft Java x Bedrock
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+User=%USER%
+WorkingDirectory=%DIR%
+ExecStart=%DIR%/100jours.sh start
+ExecStop=%DIR%/100jours.sh stop
+TimeoutStopSec=120
+
+[Install]
+WantedBy=multi-user.target
